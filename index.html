@@ -8,15 +8,13 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d18;color:white;font-family:Arial;text-align:center}
-header{padding:28px 10px;background:#111c30}
-h1{color:#20aaff;font-size:30px}
-p{color:#b8c5d8}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:20px}
-.card{background:#17243a;padding:20px 8px;border-radius:15px;border:1px solid #263d60}
-button{background:#078cff;color:white;border:0;border-radius:9px;padding:12px 20px;font-weight:bold}
-#game{padding:20px;background:#111c30;margin:15px;border-radius:15px}
-#target{font-size:55px;margin:15px}
-footer{padding:25px;color:#8293aa}
+header{padding:25px;background:#111c30}
+h1{color:#20aaff}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.card,#game{background:#17243a;padding:18px;border-radius:15px;margin:8px;border:1px solid #263d60}
+button{background:#078cff;color:white;border:0;border-radius:9px;padding:12px;margin:5px;font-weight:bold}
+#race{font-size:40px}
+footer{padding:20px;color:#8293aa}
 </style>
 </head>
 <body>
@@ -27,121 +25,131 @@ footer{padding:25px;color:#8293aa}
 
 <h2>🔥 FREE ONLINE GAMES</h2>
 <div class="games">
-<div class="card">🏎️<h3>Racing</h3><p>Coming Soon</p></div>
-<div class="card">🧩<h3>Puzzle</h3><p>Coming Soon</p></div>
-<div class="card">🎯<h3>Tap Game</h3><p>Play Now</p></div>
-<div class="card">⚽<h3>Sports</h3><p>Coming Soon</p></div>
+<div class="card">🏎️<h3>Racing</h3><button onclick="show('racing')">PLAY NOW</button></div>
+<div class="card">🧩<h3>Puzzle</h3><button onclick="show('puzzle')">PLAY NOW</button></div>
+<div class="card">🎯<h3>Tap Game</h3><button onclick="show('tap')">PLAY NOW</button></div>
+<div class="card">⚽<h3>Sports</h3><button onclick="show('sports')">PLAY NOW</button></div>
 </div>
 
 <div id="game">
-<h2>🎯 Tap Challenge</h2>
-<p>10 seconds mein jitna ho sake tap karo!</p>
-<div id="target">🎯</div>
-<h3>Score: <span id="score">0</span></h3>
-<p id="time">Time: 10</p>
-<button onclick="startGame()">START GAME</button>
-<button onclick="tap()">TAP!</button>
-<p id="result"></p>
+<h2>Welcome to OG NITIN GMR!</h2>
+<p>Choose any game above.</p>
 </div>
 
-<footer>© 2026 OG NITIN GMR | All Rights Reserved</footer>
+<footer>© 2026 OG NITIN GMR</footer>
 
 <script>
-let score=0,time=10,running=false,clock;
-function startGame(){
+let clock,score=0,time=10,running=false;
+
+function show(name){
+clearInterval(clock);
+running=false;
+let g=document.getElementById('game');
+
+if(name==='tap'){
+g.innerHTML=`<h2>🎯 Tap Challenge</h2>
+<p>Tap fast in 10 seconds!</p>
+<h1 id="score">0</h1>
+<p id="time">Time: 10</p>
+<button onclick="startTap()">START</button>
+<button onclick="tap()">TAP!</button>
+<p id="result"></p>`;
+}
+
+if(name==='racing'){
+g.innerHTML=`<h2>🏎️ Mini Racing</h2>
+<p>Change lanes to avoid obstacles!</p>
+<div id="race">🚗</div>
+<p id="rscore">Score: 0</p>
+<button onclick="move(-1)">⬅️ LEFT</button>
+<button onclick="move(1)">RIGHT ➡️</button>
+<button onclick="startRace()">START</button>
+<p id="rresult"></p>`;
+}
+
+if(name==='puzzle'){
+g.innerHTML=`<h2>🧩 Guess the Number</h2>
+<p>Guess from 1 to 10!</p>
+<input id="guess" type="number" min="1" max="10">
+<button onclick="checkGuess()">CHECK</button>
+<p id="presult"></p>`;
+window.answer=Math.floor(Math.random()*10)+1;
+}
+
+if(name==='sports'){
+g.innerHTML=`<h2>⚽ Penalty Challenge</h2>
+<p>Choose your shooting direction!</p>
+<button onclick="shoot(1)">LEFT</button>
+<button onclick="shoot(2)">CENTER</button>
+<button onclick="shoot(3)">RIGHT</button>
+<h2 id="sportresult">⚽</h2>
+<p id="sportscore">Goals: 0</p>`;
+window.goals=0;
+}
+}
+
+function startTap(){
 clearInterval(clock);
 score=0;time=10;running=true;
 document.getElementById('score').innerText=score;
-document.getElementById('time').innerText='Time: '+time;
+document.getElementById('time').innerText='Time: 10';
 document.getElementById('result').innerText='';
 clock=setInterval(()=>{
 time--;
 document.getElementById('time').innerText='Time: '+time;
 if(time<=0){
-clearInterval(clock);
-running=false;
+clearInterval(clock);running=false;
 document.getElementById('result').innerText='Game Over! Score: '+score;
 }
 },1000);
 }
+
 function tap(){
 if(!running)return;
 score++;
 document.getElementById('score').innerText=score;
 }
-</script>
-</body>
-</html>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OG NITIN GMR</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial;text-align:center}
-header{padding:28px 10px;background:#111c30}
-h1{color:#20aaff;font-size:30px}
-p{color:#b8c5d8}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:20px}
-.card{background:#17243a;padding:20px 8px;border-radius:15px;border:1px solid #263d60}
-button{background:#078cff;color:white;border:0;border-radius:9px;padding:12px 20px;font-weight:bold}
-#game{padding:20px;background:#111c30;margin:15px;border-radius:15px}
-#target{font-size:55px;margin:15px}
-footer{padding:25px;color:#8293aa}
-</style>
-</head>
-<body>
-<header>
-<h1>🎮 OG NITIN GMR</h1>
-<p>PLAY • ENJOY • WIN</p>
-</header>
+let lane=0,runningRace=false,raceScore=0;
 
-<h2>🔥 FREE ONLINE GAMES</h2>
-<div class="games">
-<div class="card">🏎️<h3>Racing</h3><p>Coming Soon</p></div>
-<div class="card">🧩<h3>Puzzle</h3><p>Coming Soon</p></div>
-<div class="card">🎯<h3>Tap Game</h3><p>Play Now</p></div>
-<div class="card">⚽<h3>Sports</h3><p>Coming Soon</p></div>
-</div>
+function move(d){
+if(!runningRace)return;
+lane=Math.max(-1,Math.min(1,lane+d));
+document.getElementById('race').innerText=['🚙','🏎️','🚗'][lane+1];
+}
 
-<div id="game">
-<h2>🎯 Tap Challenge</h2>
-<p>10 seconds mein jitna ho sake tap karo!</p>
-<div id="target">🎯</div>
-<h3>Score: <span id="score">0</span></h3>
-<p id="time">Time: 10</p>
-<button onclick="startGame()">START GAME</button>
-<button onclick="tap()">TAP!</button>
-<p id="result"></p>
-</div>
-
-<footer>© 2026 OG NITIN GMR | All Rights Reserved</footer>
-
-<script>
-let score=0,time=10,running=false,clock;
-function startGame(){
+function startRace(){
 clearInterval(clock);
-score=0;time=10;running=true;
-document.getElementById('score').innerText=score;
-document.getElementById('time').innerText='Time: '+time;
-document.getElementById('result').innerText='';
+lane=0;raceScore=0;runningRace=true;
+document.getElementById('race').innerText='🚗';
+document.getElementById('rresult').innerText='';
 clock=setInterval(()=>{
-time--;
-document.getElementById('time').innerText='Time: '+time;
-if(time<=0){
-clearInterval(clock);
-running=false;
-document.getElementById('result').innerText='Game Over! Score: '+score;
+raceScore++;
+document.getElementById('rscore').innerText='Score: '+raceScore;
+if(Math.random()<0.15){
+runningRace=false;clearInterval(clock);
+document.getElementById('rresult').innerText='Game Over! Score: '+raceScore;
 }
-},1000);
+},700);
 }
-function tap(){
-if(!running)return;
-score++;
-document.getElementById('score').innerText=score;
+
+function checkGuess(){
+let n=Number(document.getElementById('guess').value);
+let r=document.getElementById('presult');
+if(n===window.answer)r.innerText='🎉 Correct! You Win!';
+else if(n<1||n>10)r.innerText='Enter 1 to 10!';
+else r.innerText=n<window.answer?'Too Low!':'Too High!';
+}
+
+function shoot(n){
+let goal=Math.floor(Math.random()*3)+1;
+if(n===goal){
+window.goals++;
+document.getElementById('sportresult').innerText='⚽ GOAL!';
+}else{
+document.getElementById('sportresult').innerText='🧤 SAVED!';
+}
+document.getElementById('sportscore').innerText='Goals: '+window.goals;
 }
 </script>
 </body>
